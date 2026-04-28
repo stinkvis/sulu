@@ -36,10 +36,81 @@
             <tag name="sulu.rlp"/>
         </property>
 
-        <property name="article" type="text_editor">
+        <property name="heroHeadline" type="text_line" mandatory="true">
             <meta>
-                <title lang="en">Article</title>
-                <title lang="de">Artikel</title>
+                <title lang="en">Hero headline</title>
+                <title lang="de">Hero Überschrift</title>
+            </meta>
+        </property>
+
+        <property name="heroHighlight" type="text_line">
+            <meta>
+                <title lang="en">Hero highlighted word</title>
+                <title lang="de">Hero hervorgehobenes Wort</title>
+            </meta>
+        </property>
+
+        <property name="heroText" type="text_editor">
+            <meta>
+                <title lang="en">Hero text</title>
+                <title lang="de">Hero Text</title>
+            </meta>
+        </property>
+
+        <property name="heroImage" type="single_media_selection">
+            <meta>
+                <title lang="en">Hero image</title>
+                <title lang="de">Hero Bild</title>
+            </meta>
+        </property>
+
+        <property name="servicesTitle" type="text_line">
+            <meta>
+                <title lang="en">Services section title</title>
+                <title lang="de">Services Titel</title>
+            </meta>
+        </property>
+
+        <block name="services" default-type="service" minOccurs="1">
+            <meta>
+                <title lang="en">Services</title>
+                <title lang="de">Services</title>
+            </meta>
+            <types>
+                <type name="service">
+                    <meta>
+                        <title lang="en">Service</title>
+                        <title lang="de">Service</title>
+                    </meta>
+                    <properties>
+                        <property name="name" type="text_line" mandatory="true">
+                            <meta>
+                                <title lang="en">Service name</title>
+                                <title lang="de">Service Name</title>
+                            </meta>
+                        </property>
+                        <property name="description" type="text_area" mandatory="true">
+                            <meta>
+                                <title lang="en">Service description</title>
+                                <title lang="de">Service Beschreibung</title>
+                            </meta>
+                        </property>
+                    </properties>
+                </type>
+            </types>
+        </block>
+
+        <property name="aboutTitle" type="text_line">
+            <meta>
+                <title lang="en">About title</title>
+                <title lang="de">Über uns Titel</title>
+            </meta>
+        </property>
+
+        <property name="aboutText" type="text_editor">
+            <meta>
+                <title lang="en">About text</title>
+                <title lang="de">Über uns Text</title>
             </meta>
         </property>
     </properties>

@@ -1,7 +1,207 @@
 {% extends 'base.html.twig' %}
 
-{% block content %}
-    <h1>{{ content.title }}</h1>
+{% block style %}
+    <style>
+        :root {
+            --primary: #0f8f53;
+            --primary-dark: #0d6f41;
+            --surface: #f3f7f5;
+            --text: #1a1a1a;
+            --muted: #657065;
+        }
 
-    {{ content.article|raw }}
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, Arial, sans-serif;
+            color: var(--text);
+            background: #fff;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid #ebebeb;
+        }
+
+        nav ul {
+            margin: 0;
+            padding: 1rem clamp(1rem, 3vw, 3rem);
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+            align-items: center;
+            padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 4vw, 5rem);
+            background: linear-gradient(120deg, #09753f 0%, #0d8248 55%, #31a36b 100%);
+            color: #fff;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3.3rem);
+            line-height: 1.08;
+            margin: 0 0 1rem;
+        }
+
+        .hero h1 span {
+            color: #bbffd8;
+        }
+
+        .hero p {
+            margin: 0;
+            font-size: 1.06rem;
+            max-width: 55ch;
+            color: #e6fff1;
+        }
+
+        .hero-image {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            min-height: 250px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .services-wrap {
+            width: min(1120px, 94vw);
+            margin: -3.5rem auto 0;
+            background: #fff;
+            border-radius: 20px;
+            padding: clamp(1rem, 2.5vw, 2rem);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 2;
+        }
+
+        .services-wrap h2 {
+            margin: 0 0 1rem;
+            font-size: clamp(1.35rem, 3vw, 2rem);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .service-card {
+            background: var(--surface);
+            border: 1px solid #e3eee8;
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .service-card h3 {
+            margin: 0 0 0.45rem;
+            color: var(--primary-dark);
+            font-size: 1.08rem;
+        }
+
+        .service-card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        .about {
+            width: min(1120px, 94vw);
+            margin: 3rem auto;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            background: #f7fbf9;
+            border-radius: 18px;
+            border: 1px solid #dfece5;
+        }
+
+        .about h2 {
+            margin: 0 0 1rem;
+        }
+
+        .about :is(p, li) {
+            color: #33473a;
+        }
+
+        footer {
+            background: #0f8f53;
+            color: #fff;
+            padding: 1rem 1.5rem;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .services-wrap {
+                margin-top: -1.25rem;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <div>
+            <h1>
+                {{ content.heroHeadline ?: content.title }}
+                {% if content.heroHighlight %}
+                    <span>{{ content.heroHighlight }}</span>
+                {% endif %}
+            </h1>
+            {{ content.heroText|default('')|raw }}
+        </div>
+
+        <div class="hero-image">
+            {% if content.heroImage is not empty %}
+                {% set heroMedia = sulu_resolve_media(content.heroImage) %}
+                <img src="{{ heroMedia.thumbnails['sulu-400x400']|default(heroMedia.url) }}"
+                     alt="{{ content.heroHeadline ?: content.title }}">
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="services-wrap">
+        <h2>{{ content.servicesTitle ?: 'Onze diensten' }}</h2>
+
+        <div class="services-grid">
+            {% for service in content.services|default([]) %}
+                <article class="service-card">
+                    <h3>{{ service.name }}</h3>
+                    <p>{{ service.description }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="about">
+        {% if content.aboutTitle %}
+            <h2>{{ content.aboutTitle }}</h2>
+        {% endif %}
+
+        {{ content.aboutText|default('')|raw }}
+    </section>
 {% endblock %}
